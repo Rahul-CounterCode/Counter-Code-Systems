@@ -264,3 +264,35 @@
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 }
+
+/* ===== Homepage redesign (2026) ===== */
+@layer utilities {
+  /* Monospace eyebrow / numbers */
+  .cc-mono {
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  }
+
+  /* Scroll-reveal: elements start hidden, .is-visible animates them in.
+     Falls back to visible if JS/observer never runs (progressive enhancement). */
+  .cc-reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--cc-reveal-delay, 0ms);
+  }
+  .cc-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ccMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes ccDrift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(5%, 3%, 0) scale(1.06); } }
+@keyframes ccSpin { to { transform: rotate(360deg); } }
+@keyframes ccSpinRev { to { transform: rotate(-360deg); } }
+@keyframes ccPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-reveal { opacity: 1; transform: none; transition: none; }
+}

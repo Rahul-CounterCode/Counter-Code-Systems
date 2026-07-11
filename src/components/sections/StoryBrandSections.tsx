@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import heroImage from "@/assets/hero-industrial.png";
+// ponytail: original hero-industrial.png couldn't be transferred from Lovable
+// (binary asset, corrupts through the MCP file API). Falls back to hero-home.png so
+// the project builds; restore the original asset from Lovable's GitHub export if needed.
+import heroImage from "@/assets/hero-home.png";
 
 interface HeroSectionProps {
   headline: string;
