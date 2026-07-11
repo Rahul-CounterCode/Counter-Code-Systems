@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Counter Code Design System
+   Light, bold, modern, minimal
+   Vibrant + Pastel duo-tone palette per sector
+*/
+
+@layer base {
+  :root {
+    /* Light theme base */
+    --background: 0 0% 99%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 97%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    /* Default primary (teal) */
+    --primary: 166 66% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-pastel: 166 50% 94%;
+
+    --secondary: 220 10% 94%;
+    --secondary-foreground: 220 15% 25%;
+
+    --muted: 220 10% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 166 66% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 10% 88%;
+    --input: 220 10% 92%;
+    --ring: 166 66% 42%;
+
+    --radius: 0.25rem;
+
+    /* Custom tokens */
+    --glow-primary: 0 0 30px hsl(166 66% 42% / 0.2);
+    --glow-primary-strong: 0 0 50px hsl(166 66% 42% / 0.3);
+
+    /* Sidebar tokens */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 15% 20%;
+    --sidebar-primary: 166 66% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 94%;
+    --sidebar-accent-foreground: 220 15% 25%;
+    --sidebar-border: 220 10% 88%;
+    --sidebar-ring: 166 66% 42%;
+
+    /* ===== SECTOR COLOR PALETTES ===== */
+
+    /* Coral/Pink (Upstream) */
+    --yellow-vibrant: 355 70% 55%;
+    --yellow-pastel: 350 35% 93%;
+    --yellow-dark: 335 50% 20%;
+
+    /* Orange (Midstream) */
+    --orange-vibrant: 25 100% 55%;
+    --orange-pastel: 25 100% 92%;
+    --orange-dark: 25 100% 40%;
+
+    /* Pink/Red (Oilfield Services) */
+    --pink-vibrant: 340 85% 55%;
+    --pink-pastel: 340 60% 94%;
+    --pink-dark: 340 85% 40%;
+
+    /* Purple (Refining) */
+    --purple-vibrant: 280 80% 55%;
+    --purple-pastel: 280 50% 94%;
+    --purple-dark: 280 80% 40%;
+
+    /* Blue (Retail Power & Fuels Distribution) */
+    --blue-vibrant: 210 90% 55%;
+    --blue-pastel: 210 80% 94%;
+    --blue-dark: 210 90% 40%;
+
+    /* Green (Renewables) */
+    --green-vibrant: 155 80% 42%;
+    --green-pastel: 155 60% 94%;
+    --green-dark: 155 80% 30%;
+  }
+
+  .dark {
+    /* Dark mode fallback (if ever needed) */
+    --background: 220 25% 6%;
+    --foreground: 210 20% 95%;
+    --card: 220 20% 10%;
+    --card-foreground: 210 20% 95%;
+    --popover: 220 20% 10%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 166 66% 52%;
+    --primary-foreground: 220 25% 6%;
+    --primary-pastel: 166 40% 20%;
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 215 15% 55%;
+    --accent: 166 66% 52%;
+    --accent-foreground: 220 25% 6%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 15% 20%;
+    --input: 220 15% 18%;
+    --ring: 166 66% 52%;
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 166 66% 52%;
+    --sidebar-primary-foreground: 220 25% 6%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 166 66% 52%;
+  }
+
+  /* Sector theme classes */
+  .sector-yellow {
+    --primary: var(--yellow-vibrant);
+    --primary-pastel: var(--yellow-pastel);
+    --accent: var(--yellow-vibrant);
+    --ring: var(--yellow-vibrant);
+    --glow-primary: 0 0 30px hsl(45 100% 50% / 0.25);
+  }
+
+  .sector-orange {
+    --primary: var(--orange-vibrant);
+    --primary-pastel: var(--orange-pastel);
+    --accent: var(--orange-vibrant);
+    --ring: var(--orange-vibrant);
+    --glow-primary: 0 0 30px hsl(25 100% 55% / 0.25);
+  }
+
+  .sector-pink {
+    --primary: var(--pink-vibrant);
+    --primary-pastel: var(--pink-pastel);
+    --accent: var(--pink-vibrant);
+    --ring: var(--pink-vibrant);
+    --glow-primary: 0 0 30px hsl(340 85% 55% / 0.25);
+  }
+
+  .sector-purple {
+    --primary: var(--purple-vibrant);
+    --primary-pastel: var(--purple-pastel);
+    --accent: var(--purple-vibrant);
+    --ring: var(--purple-vibrant);
+    --glow-primary: 0 0 30px hsl(280 80% 55% / 0.25);
+  }
+
+  .sector-blue {
+    --primary: var(--blue-vibrant);
+    --primary-pastel: var(--blue-pastel);
+    --accent: var(--blue-vibrant);
+    --ring: var(--blue-vibrant);
+    --glow-primary: 0 0 30px hsl(210 90% 55% / 0.25);
+  }
+
+  .sector-green {
+    --primary: var(--green-vibrant);
+    --primary-pastel: var(--green-pastel);
+    --accent: var(--green-vibrant);
+    --ring: var(--green-vibrant);
+    --glow-primary: 0 0 30px hsl(155 80% 42% / 0.25);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Grid pattern overlay - lighter for light theme */
+  .grid-pattern {
+    background-image:
+      linear-gradient(to right, hsl(220 10% 88% / 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(220 10% 88% / 0.4) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-primary-strong {
+    box-shadow: var(--glow-primary-strong);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+  }
+
+  /* Pastel section background */
+  .section-pastel {
+    background-color: hsl(var(--primary-pastel));
+  }
+
+  /* Technical border styling */
+  .border-technical {
+    @apply border border-border relative;
+  }
+
+  .border-technical::before {
+    content: "";
+    @apply absolute -inset-px border border-primary/10;
+  }
+
+  /* Animated underline */
+  .animated-underline {
+    @apply relative;
+  }
+
+  .animated-underline::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-px w-0 bg-primary transition-all duration-300;
+  }
+
+  .animated-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  /* Typography utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.7));
+  }
+
+  /* Container with max-width */
+  .container-narrow {
+    @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
