@@ -183,13 +183,19 @@ const Index = () => {
       </div>
 
       {/* 3. PROBLEM — split image-left / cards-right */}
-      <section style={{ background: "#F4F5F7" }}>
-        <div className="grid items-stretch" style={{ gridTemplateColumns: "1.02fr 1fr", minHeight: 600 }}>
+      <section style={{ background: "#F4F5F7", padding: "56px 0" }}>
+        <div className="grid items-center" style={{ gridTemplateColumns: "1.02fr 1fr" }}>
           <div
             className="hidden lg:block"
-            style={{ backgroundImage: `url(${feelFamiliar})`, backgroundSize: "cover", backgroundPosition: "center" }}
+            style={{
+              backgroundImage: `url(${feelFamiliar})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              height: 500,
+              alignSelf: "center",
+            }}
           />
-          <div className="flex flex-col justify-center" style={{ padding: "56px 44px 56px 60px" }}>
+          <div className="flex flex-col justify-center" style={{ padding: "0 44px 0 60px" }}>
             <Reveal>
               <MonoEyebrow>THE CHALLENGE</MonoEyebrow>
               <h2 style={{ fontSize: 42, lineHeight: 1.1, color: FG, margin: "14px 0 12px" }}>{home.problem.title}</h2>
@@ -351,7 +357,7 @@ const Index = () => {
                 <Link
                   to={industry.href}
                   className="group relative block overflow-hidden transition-shadow"
-                  style={{ minHeight: 220, padding: 36, borderRadius: 2, background: "#071522", border: "1px solid #0A2036" }}
+                  style={{ aspectRatio: "4 / 3", padding: 36, borderRadius: 2, background: "#071522", border: "1px solid #0A2036" }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.borderColor = "rgba(34,176,143,.55)";
                     e.currentTarget.style.boxShadow = "0 8px 24px rgba(0,0,0,.24)";
@@ -386,69 +392,71 @@ const Index = () => {
             <h2 style={{ fontSize: 42, color: FG, marginBottom: 12 }}>{caseStudies.title}</h2>
             <p style={{ fontSize: 18, color: MUTED_FG }}>{caseStudies.subtitle}</p>
           </Reveal>
+        </div>
 
-          <Reveal>
-            <div className="relative overflow-hidden" style={{ border: `1px solid ${BORDER}`, borderRadius: 2, background: "#06111D" }}>
-              <div
-                className="flex"
-                style={{ transform: `translateX(-${slide * 100}%)`, transition: "transform .55s cubic-bezier(.4,.15,.15,1)" }}
-              >
-                {caseStudies.items.map((study, i) => (
-                  <div key={study.title} className="relative flex items-center" style={{ flex: "0 0 100%", minHeight: 480 }}>
-                    <div className="absolute inset-0" style={{ backgroundImage: `url(${caseImages[i]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
-                    <div className="absolute inset-0" style={{ background: "linear-gradient(90deg,rgba(6,17,29,.93) 0%,rgba(6,17,29,.82) 46%,rgba(6,17,29,.55) 100%)" }} />
-                    <div className="relative" style={{ maxWidth: 620, padding: "56px 72px" }}>
-                      <div className="cc-mono" style={{ fontSize: 13, color: TEAL_BRIGHT, letterSpacing: ".1em", marginBottom: 12 }}>{study.industry}</div>
-                      <h3 style={{ fontSize: 30, color: "#fff", marginBottom: 20 }}>{study.title}</h3>
-                      <div className="cc-mono uppercase" style={{ fontSize: 12, color: "rgba(255,255,255,.55)", letterSpacing: ".14em", marginBottom: 6 }}>Challenge</div>
-                      <p style={{ fontSize: 16, color: "rgba(255,255,255,.85)", marginBottom: 20 }}>{study.problem}</p>
-                      <div style={{ height: 1, background: "rgba(255,255,255,.16)", marginBottom: 20 }} />
-                      <div className="cc-mono uppercase" style={{ fontSize: 12, color: TEAL_BRIGHT, letterSpacing: ".14em", marginBottom: 6 }}>Result</div>
-                      <p style={{ fontSize: 17, fontWeight: 500, color: "#fff" }}>{study.result}</p>
-                    </div>
+        <Reveal>
+          <div className="relative overflow-hidden" style={{ borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}`, background: "#06111D" }}>
+            <div
+              className="flex"
+              style={{ transform: `translateX(-${slide * 100}%)`, transition: "transform .55s cubic-bezier(.4,.15,.15,1)" }}
+            >
+              {caseStudies.items.map((study, i) => (
+                <div key={study.title} className="relative flex items-center" style={{ flex: "0 0 100%", minHeight: 520 }}>
+                  <div className="absolute inset-0" style={{ backgroundImage: `url(${caseImages[i]})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+                  <div className="absolute inset-0" style={{ background: "linear-gradient(90deg,rgba(6,17,29,.93) 0%,rgba(6,17,29,.82) 46%,rgba(6,17,29,.55) 100%)" }} />
+                  <div className="relative" style={{ maxWidth: 620, padding: "56px 72px" }}>
+                    <div className="cc-mono" style={{ fontSize: 13, color: TEAL_BRIGHT, letterSpacing: ".1em", marginBottom: 12 }}>{study.industry}</div>
+                    <h3 style={{ fontSize: 30, color: "#fff", marginBottom: 20 }}>{study.title}</h3>
+                    <div className="cc-mono uppercase" style={{ fontSize: 12, color: "rgba(255,255,255,.55)", letterSpacing: ".14em", marginBottom: 6 }}>Challenge</div>
+                    <p style={{ fontSize: 16, color: "rgba(255,255,255,.85)", marginBottom: 20 }}>{study.problem}</p>
+                    <div style={{ height: 1, background: "rgba(255,255,255,.16)", marginBottom: 20 }} />
+                    <div className="cc-mono uppercase" style={{ fontSize: 12, color: TEAL_BRIGHT, letterSpacing: ".14em", marginBottom: 6 }}>Result</div>
+                    <p style={{ fontSize: 17, fontWeight: 500, color: "#fff" }}>{study.result}</p>
                   </div>
-                ))}
-              </div>
-
-              {/* controls */}
-              <button
-                type="button"
-                aria-label="Previous case study"
-                onClick={goPrev}
-                className="absolute top-1/2 -translate-y-1/2 flex items-center justify-center text-white transition-colors"
-                style={{ left: 20, width: 52, height: 52, borderRadius: "50%", border: "1px solid rgba(255,255,255,.35)", background: "rgba(6,17,29,.35)", backdropFilter: "blur(2px)" }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = TEAL)}
-                onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(6,17,29,.35)")}
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next case study"
-                onClick={goNext}
-                className="absolute top-1/2 -translate-y-1/2 flex items-center justify-center text-white transition-colors"
-                style={{ right: 20, width: 52, height: 52, borderRadius: "50%", border: "1px solid rgba(255,255,255,.35)", background: "rgba(6,17,29,.35)", backdropFilter: "blur(2px)" }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = TEAL)}
-                onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(6,17,29,.35)")}
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-
-              {/* dots */}
-              <div className="absolute left-0 right-0 flex justify-center" style={{ bottom: 24, gap: 10 }}>
-                {caseStudies.items.map((_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    aria-label={`Go to case study ${i + 1}`}
-                    onClick={() => setSlide(i)}
-                    style={{ width: 10, height: 10, borderRadius: "50%", border: "none", cursor: "pointer", background: i === slide ? TEAL : "rgba(255,255,255,.45)" }}
-                  />
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
-          </Reveal>
 
+            {/* controls */}
+            <button
+              type="button"
+              aria-label="Previous case study"
+              onClick={goPrev}
+              className="absolute top-1/2 -translate-y-1/2 flex items-center justify-center text-white transition-colors"
+              style={{ left: 28, width: 52, height: 52, borderRadius: "50%", border: "1px solid rgba(255,255,255,.35)", background: "rgba(6,17,29,.35)", backdropFilter: "blur(2px)" }}
+              onMouseEnter={(e) => (e.currentTarget.style.background = TEAL)}
+              onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(6,17,29,.35)")}
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next case study"
+              onClick={goNext}
+              className="absolute top-1/2 -translate-y-1/2 flex items-center justify-center text-white transition-colors"
+              style={{ right: 28, width: 52, height: 52, borderRadius: "50%", border: "1px solid rgba(255,255,255,.35)", background: "rgba(6,17,29,.35)", backdropFilter: "blur(2px)" }}
+              onMouseEnter={(e) => (e.currentTarget.style.background = TEAL)}
+              onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(6,17,29,.35)")}
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+
+            {/* dots */}
+            <div className="absolute left-0 right-0 flex justify-center" style={{ bottom: 24, gap: 10 }}>
+              {caseStudies.items.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`Go to case study ${i + 1}`}
+                  onClick={() => setSlide(i)}
+                  style={{ width: 10, height: 10, borderRadius: "50%", border: "none", cursor: "pointer", background: i === slide ? TEAL : "rgba(255,255,255,.45)" }}
+                />
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px" }}>
           <div className="text-center" style={{ marginTop: 32 }}>
             <Button asChild variant="outline" size="lg">
               <Link to="/case-studies">
